@@ -1,21 +1,21 @@
-import os
+"""A cat audits its human and files the verdict in one line."""
 
-# The cat reviews the human's whole life — job, money, dating — by the
-# only metrics that matter: breakfast timing, warm spots, sofa rights.
-ENTRY = (
-    "Two stars: you rise at 6:47 for a boss you mock, spend it on a flat "
-    "where the sunny chair is 'for guests,' serve breakfast 11 minutes "
-    "late, and date people who ask if I'm allowed on the sofa."
+import os
+from pathlib import Path
+
+VERDICT = (
+    "★★☆☆☆: wakes at dawn for money yet serves breakfast at 7:04, "
+    "owns three warm chairs but steals mine, and brings home dates "
+    "who say 'pspsps' wrong."
 )
 
 
-def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(ENTRY)
-    os.chmod(path, 0o644)
+def main() -> None:
+    destination = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    destination.mkdir(parents=True, exist_ok=True)
+    target = destination / "entry.txt"
+    target.write_text(VERDICT, encoding="utf-8")
+    target.chmod(0o644)
 
 
 if __name__ == "__main__":
